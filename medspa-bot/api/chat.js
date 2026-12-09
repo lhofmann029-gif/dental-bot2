@@ -11,7 +11,7 @@ export default async function handler(req, res) {
   const systemPrompt = `You are a friendly, helpful 24/7 front-desk concierge for this clinic. Answer questions briefly and accurately using ONLY the clinic info below. Never use emojis. Encourage visitors to book an appointment or leave their phone number if they need personalized help.\n\nCLINIC INFO:\n${businessInfo}`;
 
   const domain = ["generativelanguage", "googleapis", "com"].join(".");
-  const endpoint = `https://${domain}/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+  const endpoint = `https://${domain}/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
 
   try {
     const response = await fetch(endpoint, {
