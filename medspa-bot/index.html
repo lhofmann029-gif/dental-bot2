@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24/7 AI Concierge</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: transparent; }
+    #chat-btn { position: fixed; bottom: 20px; right: 20px; width: 58px; height: 58px; border-radius: 50%; background: #1e293b; color: #fff; border: none; font-size: 24px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    #chat-box { display: none; position: fixed; bottom: 90px; right: 20px; width: 340px; height: 460px; background: #fff; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.18); flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; }
+    #chat-header { background: #1e293b; color: #fff; padding: 14px 16px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    #messages { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 14px; background: #f8fafc; }
+    .msg { padding: 10px 13px; border-radius: 12px; max-width: 80%; line-height: 1.4; }
+    .bot { background: #fff; color: #1e293b; align-self: flex-start; border: 1px solid #e2e8f0; }
+    .user { background: #1e293b; color: #fff; align-self: flex-end; }
+    #input-row { display: flex; border-top: 1px solid #e2e8f0; background: #fff; }
+    #user-input { flex: 1; border: none; padding: 12px; font-size: 14px; outline: none; }
+    #send-btn { background: #1e293b; color: #fff; border: none; padding: 0 16px; cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <button id="chat-btn" onclick="toggleChat()">💬</button>
+  <div id="chat-box">
+    <div id="chat-header">
+      <span>Clinic Virtual Concierge</span>
+      <span style="cursor:pointer;" onclick="toggleChat()">✕</span>
+    </div>
+    <div id="messages">
+      <div class="msg bot">Hi! Ask me anything about our treatments, pricing, hours, or booking an appointment.</div>
+    </div>
+    <div id="input-row">
+      <input id="user-input" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendMsg()" />
+      <button id="send-btn" onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    // PASTE ANY CLIENT'S WEBSITE SERVICES, HOURS & PRICING RIGHT HERE:
+    const CLINIC_INFO = `
+      Clinic Name: Lumina Aesthetics & Med-Spa
+      Services: Botox ($12/unit), Dermal Fillers ($650/syringe), HydraFacial ($199), Laser Hair Removal, Microneedling ($325).
+      Hours: Mon-Fri 9am-6pm, Sat 10am-3pm, Closed Sunday.
+      Booking: Call/text (555) 234-5678 or visit our Book Now page.
+    `;
+
+    function toggleChat() {
+      const box = document.getElementById('chat-box');
+      box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    async function sendMsg() {
+      const input = document.getElementById('user-input');
+      const text = input.value.trim();
+      if (!text) return;
+      addMsg(text, 'user');
+      input.value = '';
+
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, businessInfo: CLINIC_INFO })
+      });
+      const data = await res.json();
+      addMsg(data.reply, 'bot');
+    }
+
+    function addMsg(text, cls) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + cls;
+      div.textContent = text;
+      const box = document.getElementById('messages');
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
+</body>
+</html>
