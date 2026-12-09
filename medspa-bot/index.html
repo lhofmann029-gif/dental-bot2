@@ -55,13 +55,25 @@
       addMsg(text, 'user');
       input.value = '';
 
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, businessInfo: CLINIC_INFO })
-      });
-      const data = await res.json();
-      addMsg(data.reply, 'bot');
+      const typingDiv = addMsg('Typing...', 'bot');
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, businessInfo: CLINIC_INFO })
+        });
+        typingDiv.remove();
+        if (!res.ok) {
+          addMsg("HTTP Error " + res.status + " — check Vercel Function logs.", 'bot');
+          return;
+        }
+        const data = await res.json();
+        addMsg(data.reply, 'bot');
+      } catch (e) {
+        typingDiv.remove();
+        addMsg("Network error: " + e.message, 'bot');
+      }
     }
 
     function addMsg(text, cls) {
@@ -71,6 +83,7 @@
       const box = document.getElementById('messages');
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
+      return div;
     }
   </script>
 </body>
