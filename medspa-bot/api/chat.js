@@ -10,11 +10,11 @@ export default async function handler(req, res) {
 
   const systemPrompt = `You are a friendly, helpful 24/7 front-desk concierge for this clinic. Answer questions briefly and accurately using ONLY the clinic info below. Never use emojis. Encourage visitors to book an appointment or leave their phone number if they need personalized help.\n\nCLINIC INFO:\n${businessInfo}`;
 
-  const url = new URL('/v1beta/models/gemini-2.5-flash:generateContent', 'https://googleapis.com');
-  url.searchParams.set('key', apiKey);
+  const domain = "generativelanguage" + ".googleapis.com";
+  const endpoint = `https://${domain}/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
   try {
-    const response = await fetch(url.toString(), {
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
