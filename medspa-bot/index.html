@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>24/7 Med-Spa AI Concierge</title>
+  <title>24/7 Dental AI Concierge</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #f6f1eb 0%, #ebe2d8 100%);
-      color: #292524;
+      background: linear-gradient(135deg, #f0f4f8 0%, #dbeafe 100%);
+      color: #0f172a;
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -25,14 +25,14 @@
       background: #ffffff;
       padding: 36px 30px;
       border-radius: 20px;
-      box-shadow: 0 20px 45px rgba(41, 37, 36, 0.08);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
       text-align: center;
-      border: 1px solid #e7e5e4;
+      border: 1px solid #e2e8f0;
     }
     .badge {
       display: inline-block;
-      background: #f5ebe0;
-      color: #78350f;
+      background: #e0f2fe;
+      color: #0369a1;
       font-size: 12px;
       font-weight: 600;
       padding: 5px 12px;
@@ -41,25 +41,24 @@
       letter-spacing: 0.4px;
       text-transform: uppercase;
     }
-    #demo-showcase h1 { font-size: 22px; margin: 0 0 10px; color: #1c1917; }
-    #demo-showcase p { font-size: 14.5px; color: #57534e; line-height: 1.55; margin: 0 0 18px; }
+    #demo-showcase h1 { font-size: 22px; margin: 0 0 10px; color: #0f172a; }
+    #demo-showcase p { font-size: 14.5px; color: #475569; line-height: 1.55; margin: 0 0 18px; }
     .sample-qs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .sample-qs button {
-      background: #fafaf9;
-      border: 1px solid #d6d3d1;
-      color: #292524;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
       padding: 7px 12px;
       border-radius: 999px;
       font-size: 12.5px;
       cursor: pointer;
     }
-    .sample-qs button:hover { background: #f5ebe0; border-color: #b45309; }
+    .sample-qs button:hover { background: #e0f2fe; border-color: #0284c7; }
 
-    /* Floating Chat Widget */
     #chat-btn {
       position: fixed; bottom: 22px; right: 22px;
       width: 60px; height: 60px; border-radius: 50%;
-      background: var(--brand-color, #2c2420); color: #fff;
+      background: var(--brand-color, #0f172a); color: #fff;
       border: none; font-size: 25px; cursor: pointer;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
       transition: transform 0.15s ease;
@@ -71,10 +70,10 @@
       width: 350px; max-width: calc(100vw - 44px); height: 480px;
       background: #fff; border-radius: 18px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
-      flex-direction: column; overflow: hidden; border: 1px solid #e7e5e4;
+      flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0;
     }
     #chat-header {
-      background: var(--brand-color, #2c2420); color: #fff;
+      background: var(--brand-color, #0f172a); color: #fff;
       padding: 15px 18px; display: flex; justify-content: space-between; align-items: center;
     }
     .header-title { font-weight: 600; font-size: 15px; display: block; }
@@ -84,22 +83,22 @@
     #messages {
       flex: 1; padding: 15px; overflow-y: auto;
       display: flex; flex-direction: column; gap: 10px;
-      font-size: 14px; background: #fafaf9;
+      font-size: 14px; background: #f8fafc;
     }
     .msg { padding: 10px 14px; border-radius: 14px; max-width: 82%; line-height: 1.45; }
-    .bot { background: #fff; color: #1c1917; align-self: flex-start; border: 1px solid #e7e5e4; border-bottom-left-radius: 4px; }
-    .user { background: var(--brand-color, #2c2420); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .bot { background: #fff; color: #0f172a; align-self: flex-start; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
+    .user { background: var(--brand-color, #0f172a); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
 
-    .quick-pills { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #fafaf9; border-top: 1px solid #f5f5f4; }
+    .quick-pills { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #f8fafc; border-top: 1px solid #f1f5f9; }
     .quick-pills button {
-      white-space: nowrap; background: #fff; border: 1px solid #d6d3d1;
-      border-radius: 999px; padding: 5px 10px; font-size: 12px; cursor: pointer; color: #44403c;
+      white-space: nowrap; background: #fff; border: 1px solid #cbd5e1;
+      border-radius: 999px; padding: 5px 10px; font-size: 12px; cursor: pointer; color: #334155;
     }
 
-    #input-row { display: flex; border-top: 1px solid #e7e5e4; background: #fff; padding: 4px; }
+    #input-row { display: flex; border-top: 1px solid #e2e8f0; background: #fff; padding: 4px; }
     #user-input { flex: 1; border: none; padding: 11px 12px; font-size: 14px; outline: none; }
     #send-btn {
-      background: var(--brand-color, #2c2420); color: #fff; border: none;
+      background: var(--brand-color, #0f172a); color: #fff; border: none;
       padding: 0 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13.5px;
     }
   </style>
@@ -107,11 +106,11 @@
 <body>
   <div id="demo-showcase">
     <span class="badge">Live Interactive Demo</span>
-    <h1>24/7 Med-Spa AI Concierge</h1>
-    <p>Tap the chat bubble in the bottom-right corner (or click a sample question below) to see how your custom assistant answers treatment questions and captures bookings after hours.</p>
+    <h1>24/7 Dental Patient Concierge</h1>
+    <p>Tap the chat bubble in the bottom-right corner (or click a sample question below) to see how your custom assistant answers treatment, insurance, and booking questions after hours.</p>
     <div class="sample-qs">
-      <button onclick="quickAsk('What treatments do you offer?')">What treatments do you offer?</button>
-      <button onclick="quickAsk('How much is Botox?')">How much is Botox?</button>
+      <button onclick="quickAsk('Do you take dental insurance?')">Do you take insurance?</button>
+      <button onclick="quickAsk('How much is Invisalign or whitening?')">Invisalign & Whitening</button>
       <button onclick="quickAsk('How do I book an appointment?')">How do I book?</button>
     </div>
   </div>
@@ -121,18 +120,18 @@
   <div id="chat-box">
     <div id="chat-header">
       <div>
-        <span class="header-title" id="bot-name">Aria — Clinic Concierge</span>
+        <span class="header-title" id="bot-name">Smile Concierge — 24/7 Assistant</span>
         <span class="header-sub"><span class="dot"></span> Online • Replies instantly</span>
       </div>
       <span style="cursor:pointer;font-size:18px;" onclick="toggleChat()">✕</span>
     </div>
     <div id="messages">
-      <div class="msg bot" id="welcome-msg">Hi! Welcome to our clinic. Ask me anything about our treatments, pricing, hours, or booking an appointment.</div>
+      <div class="msg bot" id="welcome-msg">Hi! Welcome to our dental studio. Ask me anything about treatments, insurance, pricing, or booking a visit.</div>
     </div>
     <div class="quick-pills">
-      <button onclick="quickAsk('What treatments do you offer?')">Treatments</button>
-      <button onclick="quickAsk('What are your prices?')">Pricing</button>
-      <button onclick="quickAsk('How do I book?')">Book Visit</button>
+      <button onclick="quickAsk('Do you accept insurance?')">Insurance</button>
+      <button onclick="quickAsk('What services do you offer?')">Services</button>
+      <button onclick="quickAsk('How do I book a visit?')">Book Visit</button>
     </div>
     <div id="input-row">
       <input id="user-input" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') sendMsg()" />
@@ -141,19 +140,16 @@
   </div>
 
   <script>
-    // =========================================================
-    // CUSTOMIZE FOR EACH PAYING CLIENT HERE (TAKES 2 MINUTES):
-    // =========================================================
-    const BRAND_COLOR = "#2c2420"; // Change to client's brand hex color (e.g., #7c2d12 or #0f172a)
-    const BOT_TITLE   = "Aria — Clinic Concierge";
-    const WELCOME     = "Hi! Welcome to our clinic. Ask me anything about our treatments, pricing, hours, or booking an appointment.";
+    const BRAND_COLOR = "#0f172a";
+    const BOT_TITLE   = "Smile Concierge — 24/7 Assistant";
+    const WELCOME     = "Hi! Welcome to our dental studio. Ask me anything about treatments, insurance, pricing, or booking a visit.";
     const CLINIC_INFO = `
-      Clinic Name: Lumina Aesthetics & Med-Spa (Demo)
-      Services & Pricing: Botox ($12/unit), Dermal Fillers ($650/syringe), HydraFacial ($199), Laser Hair Removal (starting at $150), Microneedling ($325).
-      Hours: Monday-Friday 9:00 AM - 6:00 PM, Saturday 10:00 AM - 3:00 PM, Closed Sunday.
-      Booking: Call or text (555) 234-5678, or share your name and phone number right here and our front desk will confirm your appointment!
+      Practice Name: Apex Cosmetic & Family Dental (Demo)
+      Services & Pricing: Professional Teeth Whitening ($299), Free Invisalign Consultations (with 0% monthly payment plans), Porcelain Veneers, Dental Implants, Routine Cleanings & Exams, Same-Day Emergency Visits.
+      Insurance & Financing: We accept most major PPO dental insurance plans and offer CareCredit / 0% APR monthly payment plans for uninsured patients.
+      Hours: Monday-Thursday 8:00 AM - 5:00 PM, Friday 8:00 AM - 2:00 PM, Closed Weekends.
+      Booking: Call or text (555) 890-1234, or leave your name and phone number right here and our front desk will confirm your appointment!
     `;
-    // =========================================================
 
     if (window.self !== window.top) document.body.classList.add('embedded');
     document.documentElement.style.setProperty('--brand-color', BRAND_COLOR);
